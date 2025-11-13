@@ -4,3 +4,6 @@ Thumbs.db
 *.suo
 .vs
 node_modules
+
+
+*.elf
