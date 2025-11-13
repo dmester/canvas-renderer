@@ -24,18 +24,22 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
  
-"use strict";
-
-
 /**
  * This script generates a png out of a set of polygons that
  * are constructed to cover as many possibilities as possible.
  */
 
-const fs = require("fs");
-const tap = require("tap");
-const canvasRenderer = require("../index");
-require("./pngAssert")(tap);
+import fs from "fs";
+import { fileURLToPath } from "url";
+import { dirname } from "path";
+import tap from "tap";
+import canvasRenderer from "../index.js";
+import register from "./pngAssert.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+register(tap);
 
 
 var canvas;

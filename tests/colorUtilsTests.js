@@ -1,7 +1,5 @@
-﻿"use strict";
-
-var tap = require("tap");
-var colorUtils = require("../lib/colorUtils");
+﻿import tap from "tap";
+import colorUtils from "../lib/colorUtils.js";
 
 tap.equal(255, colorUtils.red(0xff000000));
 tap.equal(255, colorUtils.red(0xff000000 & 0xffffffff)); // converted to 32-bit signed int

@@ -24,9 +24,9 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-const Canvas = require("./lib/canvas");
+import Canvas from "./lib/canvas.js";
 
-module.exports = {
+export default {
     /**
      * Creates a new canvas.
      * @param {number} width  Width of the canvas in pixels.

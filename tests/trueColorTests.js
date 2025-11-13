@@ -24,9 +24,6 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
  
-"use strict";
-
-
 /**
  * canvas-renderer will use a palette when possible. To force it to produce
  * a truecolor PNG we need to ensure the image contains more than 256 colors.
@@ -37,10 +34,17 @@
  * are represented as integers where the sign bit is set and unset.
  */
 
-const fs = require("fs");
-const tap = require("tap");
-const canvasRenderer = require("../index");
-require("./pngAssert")(tap);
+import fs from "fs";
+import { fileURLToPath } from "url";
+import { dirname } from "path";
+import tap from "tap";
+import canvasRenderer from "../index.js";
+import register from "./pngAssert.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+register(tap);
 
 var canvas = canvasRenderer.createCanvas(1000, 1000);
 canvas.backColor = "#abcdefff";

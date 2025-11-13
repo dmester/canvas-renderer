@@ -24,14 +24,12 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
  
-"use strict";
-
 /**
  * This module will extend tap with the assert 
  * tap.equalPng(found : Buffer, wanted : Buffer, msg, extra)
  */
 
-const pngjs = require("pngjs");
+import pngjs from "pngjs";
 
 function createDataUri(buffer) {
     return "data:image/png;base64," + buffer.toString("base64");
@@ -79,4 +77,4 @@ function register(tap) {
     })
 }
 
-module.exports = register;
+export default register;

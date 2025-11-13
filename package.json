@@ -1,6 +1,7 @@
 {
   "name": "canvas-renderer",
   "version": "2.2.1",
+  "type": "module",
   "description": "HTML5 inspired canvas that can be rendered to PNG with no native dependencies.",
   "license": "MIT",
   "repository": {

@@ -1,40 +1,41 @@
-"use strict";
+import canvasRenderer from "./index.js";
 
-const fs = require("fs");
-const canvasRenderer = require("./index");
-
-var canvas = canvasRenderer.createCanvas(100, 100);
+var canvas = canvasRenderer.createCanvas(640, 448);
 canvas.backColor = "#00000000";
 
 var ctx = canvas.getContext("2d");
 
-ctx.fillStyle = "#f00";
+// ctx.clearRect(30, 30, 20, 20);
+console.log("Starting to render");
 
-ctx.rotate(0.1);
+// var fb = canvas.getFramebuffer();
 
-ctx.beginPath();
-ctx.lineTo(10, 10);
-ctx.arc(50, 50, 30, -3 * Math.PI / 4, -1 * Math.PI / 4, true);
-ctx.lineTo(90, 10);
-ctx.closePath();
+console.log("Done rendering");
+// ctx.transform(1, 0.2, 0.8, 1, 0, 0);
+ctx.fillStyle = "#fff";
+// ctx.translate(320, 224)
+os.setInterval(() => {
+  Screen.clear();
+  ctx.beginPath();
+  ctx.moveTo(30, 90);
+  ctx.lineTo(110, 20);
+  ctx.lineTo(240, 130);
+  ctx.lineTo(60, 130);
+  ctx.lineTo(190, 20);
+  ctx.lineTo(270, 90);
+  ctx.closePath();
+  
+  // Fill path
+  ctx.fillStyle = "green";
+  ctx.fill();
+  Screen.flip();
+}, 0);
 
-ctx.fill();
+// var testpng = fs.createWriteStream("test.png");
+// testpng.write(canvas.toPng({ "Software": "CanvasRenderer" }));
+// testpng.close();
 
-ctx.fillStyle = "#f00";
-ctx.fillRect(80, 80, 20, 20);
 
-ctx.translate(0, 5);
 
-ctx.lineTo(90, 90);
-ctx.lineTo(10, 90);
-ctx.lineTo(10, 30);
-
-ctx.fillStyle = "#0000ff";
-ctx.fill();
-
-ctx.clearRect(30, 30, 20, 20);
-
-var testpng = fs.createWriteStream("test.png");
-testpng.write(canvas.toPng({ "Software": "CanvasRenderer" }));
-testpng.close();
+console.log("Everything executed and we didn't crash!")
 
